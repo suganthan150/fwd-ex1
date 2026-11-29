@@ -1,6 +1,6 @@
 # EX01 Developing a Simple Webserver
-## Date: 29/11/2026
-
+## Date: 28/11/2026
+## Register no: 26012354
 ## AIM:
 To develop a simple webserver to serve html pages and display the list of protocols in TCP/IP Protocol Suite.
 
@@ -38,6 +38,10 @@ Open a browser and navigate to http://127.0.0.1:8000 (or the assigned port).
 ## PROGRAM:
 
 ```
+from http.server import HTTPServer, BaseHTTPRequestHandler content = """
+
+<title>Networking Devices</title>
+
 <h1>Networking Devices in Computer Networks</h1>
 
 <h2>1. Modem</h2>
@@ -137,6 +141,8 @@ wired or wireless communication.</p>
 <p>Networking devices play an important role in computer networks.
 Each device performs a specific function to ensure reliable,
 efficient and smooth data communication.</p>
+
+""" class myhandler(BaseHTTPRequestHandler): def do_GET(self): print("request received") self.send_response(200) self.send_header('content-type', 'text/html; charset=utf-8') self.end_headers() self.wfile.write(content.encode()) server_address = ('',880) httpd = HTTPServer(server_address,myhandler) print("my webserver is running...") httpd.serve_forever()
 ```
 ## OUTPUT:
 
